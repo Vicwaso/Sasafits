@@ -1,0 +1,583 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "code": "SFL-001",
+      "name": "The Everyday Tee",
+      "category": "Tops",
+      "price": 1800,
+      "sale_price": null,
+      "images": [
+        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "A clean heavyweight cotton tee. Relaxed through the body, with a ribbed neck that holds its shape.",
+      "tags": [
+        "new"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "id": 1,
+          "colour": "Cream",
+          "size": "S",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 2,
+          "colour": "Cream",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 3,
+          "colour": "Cream",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 4,
+          "colour": "Cream",
+          "size": "XL",
+          "stock": 6,
+          "available": 6
+        },
+        {
+          "id": 5,
+          "colour": "Black",
+          "size": "S",
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 6,
+          "colour": "Black",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 7,
+          "colour": "Black",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 8,
+          "colour": "Black",
+          "size": "XL",
+          "stock": 6,
+          "available": 6
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "code": "SFL-002",
+      "name": "After Hours Hoodie",
+      "category": "Tops",
+      "price": 4200,
+      "sale_price": 3600,
+      "images": [
+        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "Your late-evening layer. A roomy hoodie with a soft brushed interior and a substantial hood.",
+      "tags": [
+        "new",
+        "sale"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "id": 9,
+          "colour": "Rust",
+          "size": "S",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 10,
+          "colour": "Rust",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 11,
+          "colour": "Rust",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 12,
+          "colour": "Rust",
+          "size": "XL",
+          "stock": 6,
+          "available": 6
+        },
+        {
+          "id": 13,
+          "colour": "Black",
+          "size": "S",
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 14,
+          "colour": "Black",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 15,
+          "colour": "Black",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 16,
+          "colour": "Black",
+          "size": "XL",
+          "stock": 6,
+          "available": 6
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "code": "SFL-003",
+      "name": "Straight Up Denim",
+      "category": "Bottoms",
+      "price": 3800,
+      "sale_price": null,
+      "images": [
+        "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "Straight-leg denim with a comfortable rise. Made for repeat wears and whatever the day brings.",
+      "tags": [
+        "new"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "id": 17,
+          "colour": "Indigo",
+          "size": "28",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 18,
+          "colour": "Indigo",
+          "size": "30",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 19,
+          "colour": "Indigo",
+          "size": "32",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 20,
+          "colour": "Indigo",
+          "size": "34",
+          "stock": 6,
+          "available": 6
+        },
+        {
+          "id": 21,
+          "colour": "Black",
+          "size": "28",
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 22,
+          "colour": "Black",
+          "size": "30",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 23,
+          "colour": "Black",
+          "size": "32",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 24,
+          "colour": "Black",
+          "size": "34",
+          "stock": 6,
+          "available": 6
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "code": "SFL-004",
+      "name": "City Runner",
+      "category": "Shoes",
+      "price": 5500,
+      "sale_price": null,
+      "images": [
+        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "An everyday low-top with a cushioned sole. Keep the outfit easy and let your feet do the talking.",
+      "tags": [
+        "new"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "id": 25,
+          "colour": "Tan",
+          "size": "38",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 26,
+          "colour": "Tan",
+          "size": "39",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 27,
+          "colour": "Tan",
+          "size": "40",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 28,
+          "colour": "Tan",
+          "size": "41",
+          "stock": 6,
+          "available": 6
+        },
+        {
+          "id": 29,
+          "colour": "Tan",
+          "size": "42",
+          "stock": 7,
+          "available": 7
+        },
+        {
+          "id": 30,
+          "colour": "Tan",
+          "size": "43",
+          "stock": 8,
+          "available": 8
+        },
+        {
+          "id": 31,
+          "colour": "White",
+          "size": "38",
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 32,
+          "colour": "White",
+          "size": "39",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 33,
+          "colour": "White",
+          "size": "40",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 34,
+          "colour": "White",
+          "size": "41",
+          "stock": 6,
+          "available": 6
+        },
+        {
+          "id": 35,
+          "colour": "White",
+          "size": "42",
+          "stock": 7,
+          "available": 7
+        },
+        {
+          "id": 36,
+          "colour": "White",
+          "size": "43",
+          "stock": 8,
+          "available": 8
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "code": "SFL-005",
+      "name": "Off Duty Overshirt",
+      "category": "Jackets",
+      "price": 4600,
+      "sale_price": null,
+      "images": [
+        "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "A loose overshirt for Nairobi weather. Wear it open over a tee or button it up when the evening turns.",
+      "tags": [],
+      "status": "active",
+      "variants": [
+        {
+          "id": 37,
+          "colour": "Sand",
+          "size": "S",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 38,
+          "colour": "Sand",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 39,
+          "colour": "Sand",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 40,
+          "colour": "Sand",
+          "size": "XL",
+          "stock": 6,
+          "available": 6
+        },
+        {
+          "id": 41,
+          "colour": "Olive",
+          "size": "S",
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 42,
+          "colour": "Olive",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 43,
+          "colour": "Olive",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 44,
+          "colour": "Olive",
+          "size": "XL",
+          "stock": 6,
+          "available": 6
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "code": "SFL-006",
+      "name": "The Daily Cap",
+      "category": "Accessories",
+      "price": 1200,
+      "sale_price": null,
+      "images": [
+        "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "A simple six-panel cap with an adjustable back. The finishing touch, any day of the week.",
+      "tags": [],
+      "status": "active",
+      "variants": [
+        {
+          "id": 45,
+          "colour": "Black",
+          "size": "One size",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 46,
+          "colour": "Olive",
+          "size": "One size",
+          "stock": 0,
+          "available": 0
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "code": "SFL-007",
+      "name": "Junior Everyday Tee",
+      "category": "Kids",
+      "price": 1100,
+      "sale_price": null,
+      "images": [
+        "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "An easy cotton tee for little adventures. Soft feel, room to move and a simple everyday fit.",
+      "tags": [],
+      "status": "active",
+      "variants": [
+        {
+          "id": 47,
+          "colour": "Cream",
+          "size": "4–6",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 48,
+          "colour": "Cream",
+          "size": "7–9",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 49,
+          "colour": "Cream",
+          "size": "10–12",
+          "stock": 5,
+          "available": 5
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "code": "SFL-008",
+      "name": "Weekend Knit",
+      "category": "Tops",
+      "price": 3200,
+      "sale_price": 2800,
+      "images": [
+        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=85"
+      ],
+      "description": "A textured knit for slower days. Easy sleeves, relaxed shoulders and a little extra warmth.",
+      "tags": [
+        "sale"
+      ],
+      "status": "active",
+      "variants": [
+        {
+          "id": 50,
+          "colour": "Cream",
+          "size": "S",
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 51,
+          "colour": "Cream",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 52,
+          "colour": "Cream",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        },
+        {
+          "id": 53,
+          "colour": "Olive",
+          "size": "S",
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 54,
+          "colour": "Olive",
+          "size": "M",
+          "stock": 4,
+          "available": 4
+        },
+        {
+          "id": 55,
+          "colour": "Olive",
+          "size": "L",
+          "stock": 5,
+          "available": 5
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": 1,
+      "name": "CBD",
+      "fee": 0,
+      "active": true,
+      "eta": "1–2 working days"
+    },
+    {
+      "id": 2,
+      "name": "Westlands",
+      "fee": 200,
+      "active": true,
+      "eta": "1–2 working days"
+    },
+    {
+      "id": 3,
+      "name": "Kilimani",
+      "fee": 200,
+      "active": true,
+      "eta": "1–2 working days"
+    },
+    {
+      "id": 4,
+      "name": "Umoja",
+      "fee": 250,
+      "active": true,
+      "eta": "1–2 working days"
+    },
+    {
+      "id": 5,
+      "name": "Kasarani",
+      "fee": 300,
+      "active": true,
+      "eta": "1–2 working days"
+    },
+    {
+      "id": 6,
+      "name": "Embakasi",
+      "fee": 250,
+      "active": true,
+      "eta": "1–2 working days"
+    },
+    {
+      "id": 7,
+      "name": "Rongai",
+      "fee": 400,
+      "active": true,
+      "eta": "1–2 working days"
+    }
+  ],
+  "whatsapp": "",
+  "email": "",
+  "payment_mode": "test",
+  "demo": true
+}
