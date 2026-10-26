@@ -72,3 +72,12 @@ class CommerceTests(TestCase):
         self.paid();self.assertEqual(APIClient().post('/api/orders/lookup/',{'phone':'0712345678'}).status_code,403)
     def test_login_requires_csrf(self):
         c=APIClient(enforce_csrf_checks=True);self.assertEqual(c.post('/api/staff/session/',{'username':'rider','password':'test'}).status_code,403)
+
+    def test_guest_checkout_creates_no_account(self):
+        before=User.objects.count()
+        client=APIClient()
+        self.assertFalse(client.session.get("_auth_user_id"))
+        response=client.post("/api/checkout/",self.payload,format="json")
+        self.assertEqual(response.status_code,201,response.data)
+        self.assertEqual(User.objects.count(),before)
+        self.assertEqual(response.data["order"]["status"],"pending_payment")
