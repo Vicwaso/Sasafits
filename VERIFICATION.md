@@ -27,3 +27,5 @@ The package is prepared for upload/configuration; this report does not claim tha
 The supplied v2 brand assets and palette are applied to the storefront and staff screens. Browser checks pass at 360px, 390px, 768px and 1440px, including dark mode, clean product links, direct refresh, legacy hash links, guest checkout, connected staff sign-in, initial HTML metadata, product schema and sitemap. No JavaScript runtime errors were detected. The social share card and light/dark brand views were visually inspected. Preview catalogue illustrations are explicitly labelled and are not photos of real stock.
 
 The host package uses the production dist build with demo fallback disabled. The separately published visual preview uses the out build in preview mode, remains noindex and has no Django/PostgreSQL backend. SEO indexing and real content should be activated on the final domain as documented in SEO.md.
+
+Mobile bottom navigation now uses fixed cream (#FAF3EC) and wine (#5E2A3A) in both themes. A focused browser check confirmed identical background, border and icon/label colours before and after toggling dark mode.

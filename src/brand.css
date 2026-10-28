@@ -10,3 +10,8 @@ footer{background:var(--deep);color:#faf3ec;padding:58px 5% 0}.footer-top{gap:35
 @media print{.skip-link,.whatsapp-float{display:none!important}h1,h2{font-family:Georgia,serif}.summary{border-radius:0}.hero-flower{display:none}}
 
 button:hover,.button:hover,.hero-copy .button:hover{background:var(--button);color:var(--button-text);border-color:var(--rose);box-shadow:0 3px 12px #5e2a3a14}.header-tools button:hover{background:none;color:var(--rose);box-shadow:none}.stock-row .orange{color:var(--ink)}
+
+/* Keep the customer bottom bar identical in both themes. */
+.mobile-nav,[data-theme="dark"] .mobile-nav{background:#faf3ec;border-top-color:#e5d6d0;color:#5e2a3a;color-scheme:light}
+.mobile-nav>button,[data-theme="dark"] .mobile-nav>button,.mobile-nav>button.selected,[data-theme="dark"] .mobile-nav>button.selected,.mobile-nav>button:hover,[data-theme="dark"] .mobile-nav>button:hover{background:transparent;color:#5e2a3a;border-color:transparent;box-shadow:none}
+.mobile-nav>button.selected{font-weight:600}
