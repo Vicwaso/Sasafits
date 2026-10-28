@@ -6,9 +6,13 @@ class VariantSerializer(serializers.ModelSerializer):
     def get_available(self,obj): return available(obj)
     class Meta: model=Variant;fields=['id','colour','size','stock','available']
 class ProductSerializer(serializers.ModelSerializer):
+    url_path=serializers.SerializerMethodField()
+    def get_url_path(self,obj):
+        from .seo import product_path
+        return product_path(obj)
     variants=VariantSerializer(many=True,read_only=True)
     category=serializers.CharField(source='category.name',read_only=True)
-    class Meta: model=Product;fields=['id','code','name','description','category','price','sale_price','images','tags','variants','status']
+    class Meta: model=Product;fields=['url_path','id','code','name','description','category','price','sale_price','images','tags','variants','status']
 class LocationSerializer(serializers.ModelSerializer):
     class Meta: model=DeliveryLocation;fields=['id','name','fee','active','eta']
 class ItemSerializer(serializers.ModelSerializer):

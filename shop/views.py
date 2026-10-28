@@ -37,12 +37,13 @@ def owned_order(request,number):
 @permission_classes([AllowAny])
 def catalog(request):
     products=Product.objects.filter(status='active',variants__stock__gt=0).distinct().prefetch_related('variants').select_related('category').order_by('-created_at')
-    return Response({'products':ProductSerializer(products,many=True).data,'locations':LocationSerializer(DeliveryLocation.objects.filter(active=True),many=True).data,'whatsapp':settings.SHOP_WHATSAPP,'email':settings.SHOP_EMAIL,'payment_mode':settings.PAYMENT_MODE,'csrf':get_token(request),'demo':False})
+    return Response({'products':ProductSerializer(products,many=True).data,'locations':LocationSerializer(DeliveryLocation.objects.filter(active=True),many=True).data,'whatsapp':settings.SHOP_WHATSAPP,'email':settings.SHOP_EMAIL,'payment_mode':settings.PAYMENT_MODE,'csrf':get_token(request),'demo':False,'checkout_enabled':settings.CHECKOUT_ENABLED,'site_url':settings.SITE_URL,'site_indexable':settings.SITE_INDEXABLE,'instagram':settings.SHOP_INSTAGRAM,'tiktok':settings.SHOP_TIKTOK})
 
 @api_view(['POST'])
 @permission_classes([AllowAny])
 @throttle_classes([CheckoutThrottle])
 def checkout(request):
+    if not settings.CHECKOUT_ENABLED:return Response({'detail':'The shop is not accepting orders yet.'},status=503)
     data=dict(request.data)
     data['_verified_phone']=request.session.get('verified_phone')==phone(data.get('phone',''))
     order=place_order(data)
@@ -285,3 +286,10 @@ def refund(request):
     r=Refund.objects.create(order=o,amount=amount,reason=reason)
     Activity.objects.create(actor=request.user,action='Refund requested',detail={'order':o.number,'amount':amount})
     return Response({'id':r.id,'status':r.status,'message':'Refund recorded for approval; no funds have been sent.'})
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def product_detail(request,pk):
+    product=Product.objects.filter(pk=pk,status='active').select_related('category').prefetch_related('variants').first()
+    if not product:raise NotFound('This piece is not available.')
+    return Response(ProductSerializer(product).data)

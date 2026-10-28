@@ -1,25 +1,97 @@
+name: sasa-fits-line
+x-application: &application
+  image: sasa-fits-line:local
+  build: .
+  env_file: .env
+  environment:
+    DEBUG: "0"
+    DATABASE_URL: postgresql://sasa:${POSTGRES_PASSWORD:?Run scripts/init_host.py first}@db:5432/sasa
+    REDIS_URL: redis://cache:6379/0
+
 services:
   db:
     image: postgres:17-alpine
+    restart: unless-stopped
     environment:
       POSTGRES_DB: sasa
       POSTGRES_USER: sasa
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init_host.py first}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sasa"]
+      test: ["CMD-SHELL", "pg_isready -U sasa -d sasa"]
       interval: 5s
-      retries: 10
-  api:
-    build: .
-    env_file: .env
-    environment:
-      DATABASE_URL: postgresql://sasa:${POSTGRES_PASSWORD}@db:5432/sasa
+      timeout: 5s
+      retries: 20
+  cache:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  migrate:
+    <<: *application
+    command: ["python", "manage.py", "migrate", "--noinput"]
     depends_on:
       db:
         condition: service_healthy
+      cache:
+        condition: service_healthy
+    restart: "no"
+  web:
+    <<: *application
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; r=urllib.request.Request('http://127.0.0.1:8000/health/',headers={'X-Forwarded-Proto':'https','Host':'localhost'}); urllib.request.urlopen(r,timeout=8)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+  worker:
+    <<: *application
+    restart: unless-stopped
+    command: ["python", "manage.py", "run_jobs"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?Run scripts/init_host.py first}
     ports:
-      - "127.0.0.1:8000:8000"
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      web:
+        condition: service_healthy
+  backup:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGDATABASE: sasa
+      PGUSER: sasa
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Run scripts/init_host.py first}
+    volumes:
+      - ./backups:/backups
+      - ./scripts/backup-loop.sh:/backup-loop.sh:ro
+    command: ["sh", "/backup-loop.sh"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:

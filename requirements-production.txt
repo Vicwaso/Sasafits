@@ -1,0 +1,4 @@
+-r requirements-lock.txt
+gunicorn==23.0.0
+packaging==25.0
+redis==6.4.0

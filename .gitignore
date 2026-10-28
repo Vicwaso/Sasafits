@@ -8,3 +8,14 @@ __pycache__/
 media/
 staticfiles/
 *.tar.gz
+*.zip
+backups/
+secrets/
+release/
+.env.*
+!.env.example
+!.env.production.example
+
+tests-output/
+
+out/

@@ -8,7 +8,7 @@
       "price": 1800,
       "sale_price": null,
       "images": [
-        "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-001.svg"
       ],
       "description": "A clean heavyweight cotton tee. Relaxed through the body, with a ribbed neck that holds its shape.",
       "tags": [
@@ -82,7 +82,7 @@
       "price": 4200,
       "sale_price": 3600,
       "images": [
-        "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-002.svg"
       ],
       "description": "Your late-evening layer. A roomy hoodie with a soft brushed interior and a substantial hood.",
       "tags": [
@@ -157,7 +157,7 @@
       "price": 3800,
       "sale_price": null,
       "images": [
-        "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-003.svg"
       ],
       "description": "Straight-leg denim with a comfortable rise. Made for repeat wears and whatever the day brings.",
       "tags": [
@@ -231,7 +231,7 @@
       "price": 5500,
       "sale_price": null,
       "images": [
-        "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-004.svg"
       ],
       "description": "An everyday low-top with a cushioned sole. Keep the outfit easy and let your feet do the talking.",
       "tags": [
@@ -333,7 +333,7 @@
       "price": 4600,
       "sale_price": null,
       "images": [
-        "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-005.svg"
       ],
       "description": "A loose overshirt for Nairobi weather. Wear it open over a tee or button it up when the evening turns.",
       "tags": [],
@@ -405,7 +405,7 @@
       "price": 1200,
       "sale_price": null,
       "images": [
-        "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-006.svg"
       ],
       "description": "A simple six-panel cap with an adjustable back. The finishing touch, any day of the week.",
       "tags": [],
@@ -435,7 +435,7 @@
       "price": 1100,
       "sale_price": null,
       "images": [
-        "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-007.svg"
       ],
       "description": "An easy cotton tee for little adventures. Soft feel, room to move and a simple everyday fit.",
       "tags": [],
@@ -472,11 +472,12 @@
       "price": 3200,
       "sale_price": 2800,
       "images": [
-        "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=85"
+        "/assets/preview/sfl-008.svg"
       ],
       "description": "A textured knit for slower days. Easy sleeves, relaxed shoulders and a little extra warmth.",
       "tags": [
-        "sale"
+        "sale",
+        "featured"
       ],
       "status": "active",
       "variants": [

@@ -1,2 +1,2 @@
 import {defineConfig} from 'vite';
-export default defineConfig({server:{proxy:{'/api':'http://127.0.0.1:8000'}},build:{outDir:'dist'}});
+export default defineConfig(({mode})=>({define:mode==='preview'?{'import.meta.env.VITE_DEMO_MODE':JSON.stringify('true')}: {},server:{proxy:{'/api':'http://127.0.0.1:8000'}},build:{outDir:'dist'}}));
