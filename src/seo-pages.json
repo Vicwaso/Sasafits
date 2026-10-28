@@ -1,12 +1,12 @@
 {
   "/": {
     "title": "Sasa Fits Line | Women's Clothing & Everyday Style in Nairobi",
-    "description": "Discover everyday clothing, feminine favourites and unisex pieces at Sasa Fits Line. A women-led Nairobi shop with M-Pesa and delivery within Nairobi.",
+    "description": "Discover everyday clothing, feminine favourites and unisex pieces at Sasa Fits Line. A women-led Nairobi shop with M-Pesa and same-day delivery within Nairobi.",
     "heading": "New in, just for you."
   },
   "/shop": {
     "title": "Shop Clothing & Accessories in Nairobi | Sasa Fits Line",
-    "description": "Find tops, bottoms, jackets, shoes, accessories and kids’ pieces. Explore everyday style at Sasa Fits Line, with delivery within Nairobi.",
+    "description": "Find tops, bottoms, jackets, shoes, accessories and kids’ pieces. Explore everyday style at Sasa Fits Line, with same-day delivery within Nairobi.",
     "heading": "Find your everyday"
   },
   "/shop/New": {
@@ -20,9 +20,9 @@
     "heading": "A little Sasa. A little you."
   },
   "/page/delivery": {
-    "title": "Nairobi Delivery & M-Pesa Payments | Sasa Fits Line",
-    "description": "See Nairobi delivery areas and fees, M-Pesa payment options and delivery-fee-first pay on delivery at Sasa Fits Line.",
-    "heading": "A little closer to you."
+    "title": "Same-Day Nairobi Delivery & M-Pesa | Sasa Fits Line",
+    "description": "All Sasa Fits Line deliveries within Nairobi are same day. See area-based delivery fees, M-Pesa payments and delivery-fee-first pay on delivery.",
+    "heading": "Same-day delivery, a little closer to you."
   },
   "/page/returns": {
     "title": "Returns & Exchanges | Sasa Fits Line",

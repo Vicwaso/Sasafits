@@ -60,3 +60,24 @@ class HostingTests(TestCase):
     @override_settings(SMS_PROVIDER='webhook',SMS_WEBHOOK_URL='',SMS_WEBHOOK_TOKEN='')
     def test_background_worker_can_run_without_messaging_setup(self):
         call_command('run_jobs',once=True)
+
+    def test_delivery_locations_use_same_day_policy(self):
+        from shop.serializers import LocationSerializer
+        serializer=LocationSerializer(data={'name':'Same-day area','fee':230,'active':True,'eta':'1–2 working days'})
+        self.assertTrue(serializer.is_valid(),serializer.errors)
+        location=serializer.save()
+        self.assertEqual(location.eta,'Same-day delivery')
+        self.assertEqual(location.fee,230)
+
+    def test_delivery_policy_migration_preserves_fees(self):
+        from django.apps import apps
+        from django.db import connection
+        from importlib import import_module
+        location=DeliveryLocation.objects.create(name='Existing area',fee=275)
+        DeliveryLocation.objects.filter(pk=location.pk).update(eta='1–2 working days')
+        migrate=import_module('shop.migrations.0002_same_day_delivery').set_same_day_delivery
+        from types import SimpleNamespace
+        migrate(apps,SimpleNamespace(connection=connection))
+        location.refresh_from_db()
+        self.assertEqual(location.eta,'Same-day delivery')
+        self.assertEqual(location.fee,275)

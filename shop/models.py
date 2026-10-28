@@ -36,7 +36,7 @@ class DeliveryLocation(models.Model):
     name=models.CharField(max_length=100,unique=True)
     fee=models.PositiveIntegerField()
     active=models.BooleanField(default=True)
-    eta=models.CharField(max_length=80,default='1–2 working days')
+    eta=models.CharField(max_length=80,default='Same-day delivery',choices=[('Same-day delivery','Same-day delivery')])
     def __str__(self): return self.name
 class BlockedPhone(models.Model):
     phone=models.CharField(max_length=12,unique=True)

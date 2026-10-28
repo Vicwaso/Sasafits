@@ -14,7 +14,7 @@ class ProductSerializer(serializers.ModelSerializer):
     category=serializers.CharField(source='category.name',read_only=True)
     class Meta: model=Product;fields=['url_path','id','code','name','description','category','price','sale_price','images','tags','variants','status']
 class LocationSerializer(serializers.ModelSerializer):
-    class Meta: model=DeliveryLocation;fields=['id','name','fee','active','eta']
+    class Meta: model=DeliveryLocation;fields=['id','name','fee','active','eta'];read_only_fields=['eta']
 class ItemSerializer(serializers.ModelSerializer):
     class Meta: model=OrderItem;fields=['name','colour','size','quantity','price']
 class OrderSerializer(serializers.ModelSerializer):

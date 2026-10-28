@@ -532,49 +532,49 @@
       "name": "CBD",
       "fee": 0,
       "active": true,
-      "eta": "1–2 working days"
+      "eta": "Same-day delivery"
     },
     {
       "id": 2,
       "name": "Westlands",
       "fee": 200,
       "active": true,
-      "eta": "1–2 working days"
+      "eta": "Same-day delivery"
     },
     {
       "id": 3,
       "name": "Kilimani",
       "fee": 200,
       "active": true,
-      "eta": "1–2 working days"
+      "eta": "Same-day delivery"
     },
     {
       "id": 4,
       "name": "Umoja",
       "fee": 250,
       "active": true,
-      "eta": "1–2 working days"
+      "eta": "Same-day delivery"
     },
     {
       "id": 5,
       "name": "Kasarani",
       "fee": 300,
       "active": true,
-      "eta": "1–2 working days"
+      "eta": "Same-day delivery"
     },
     {
       "id": 6,
       "name": "Embakasi",
       "fee": 250,
       "active": true,
-      "eta": "1–2 working days"
+      "eta": "Same-day delivery"
     },
     {
       "id": 7,
       "name": "Rongai",
       "fee": 400,
       "active": true,
-      "eta": "1–2 working days"
+      "eta": "Same-day delivery"
     }
   ],
   "whatsapp": "",

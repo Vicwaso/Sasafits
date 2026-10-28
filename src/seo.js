@@ -7,7 +7,7 @@ export function applySeo(path,data){
  const base=(data.site_url||import.meta.env.VITE_SITE_URL||location.origin).replace(/\/$/,'');
  let page=pages[path],product=null,status=200;
  if(path.startsWith('/product/')){product=data.products.find(p=>p.id===Number(path.split('/')[2]));if(product)page={title:product.name+' | Sasa Fits Line Nairobi',description:product.description.slice(0,158),heading:product.name};else status=404}
- if(path.startsWith('/shop/')&&!page){const name=decodeURIComponent(path.split('/')[2]);if(['Tops','Bottoms','Jackets','Shoes','Accessories','Kids',...(data.categories||[])].includes(name))page={title:name+' in Nairobi | Sasa Fits Line',description:'Shop '+name.toLowerCase()+' at Sasa Fits Line. Thoughtfully chosen everyday pieces, with Nairobi delivery and M-Pesa payments.'}}
+ if(path.startsWith('/shop/')&&!page){const name=decodeURIComponent(path.split('/')[2]);if(['Tops','Bottoms','Jackets','Shoes','Accessories','Kids',...(data.categories||[])].includes(name))page={title:name+' in Nairobi | Sasa Fits Line',description:'Shop '+name.toLowerCase()+' at Sasa Fits Line. Thoughtfully chosen everyday pieces, with same-day Nairobi delivery and M-Pesa payments.'}}
  const privatePage=privatePath(path),indexable=data.site_indexable===true&&!data.demo&&!privatePage&&!!page;
  if(!page)page={title:privatePage?'Your Sasa Fits Line':'Page not found | Sasa Fits Line',description:privatePage?'Your private Sasa Fits Line shopping and order details.':'This page could not be found. Explore the Sasa Fits Line shop.'};
  document.title=page.title;meta('description',page.description);meta('robots',indexable?'index,follow,max-image-preview:large':privatePage?'noindex,nofollow':'noindex,follow');

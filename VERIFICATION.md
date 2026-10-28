@@ -5,7 +5,7 @@ Verified locally on 28 October 2026, Africa/Nairobi.
 Passed:
 
 - Django system check: no issues.
-- 39 backend tests, including guest checkout without account creation, server-rendered SEO, canonical redirects, product schema, sitemap filtering, private-page noindex, stock/payment rules, staff permissions, order privacy, closed checkout, empty catalogue, health failures, same-origin frontend delivery and SMS provider response handling.
+- 41 backend tests, including guest checkout without account creation, server-rendered SEO, canonical redirects, product schema, sitemap filtering, private-page noindex, stock/payment rules, staff permissions, order privacy, closed checkout, empty catalogue, health failures, same-origin frontend delivery and SMS provider response handling.
 - Production frontend build: succeeds; no sample catalogue chunk is included.
 - Python compilation for config, shop and deployment scripts.
 - Compose YAML parsing and structural checks for all seven services, private PostgreSQL/Redis, persistent database volume and migration dependency order.
@@ -31,3 +31,5 @@ The host package uses the production dist build with demo fallback disabled. The
 Mobile bottom navigation now uses fixed cream (#FAF3EC) and wine (#5E2A3A) in both themes. A focused browser check confirmed identical background, border and icon/label colours before and after toggling dark mode.
 
 Removed the customer-facing preview banner and illustration placeholder captions at the owner’s request. Test-payment controls and production checkout protections remain in place.
+
+Delivery policy updated: all deliveries within Nairobi are same day. The new migration updates existing location timing without changing fees. The API and staff screens keep the timing consistent, and the public delivery page and metadata state the same policy.

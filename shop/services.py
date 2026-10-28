@@ -118,7 +118,7 @@ def confirm_payment(payment_id,receipt,amount):
     order.reservations.update(active=False)
     order.stock_deducted=True;order.amount_paid+=amount;order.status='confirmed';order.save()
     p.status='paid';p.save()
-    notify(order,'Payment received. Your order is confirmed. Delivery fee is non-refundable, including refused delivery, unreachable recipient or cancellation after dispatch.')
+    notify(order,'Payment received. Your order is confirmed. Same-day delivery within Nairobi. Delivery fee is non-refundable, including refused delivery, unreachable recipient or cancellation after dispatch.')
     return order
 
 @transaction.atomic

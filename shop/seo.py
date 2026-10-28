@@ -42,7 +42,7 @@ def resolve_page(path):
         if category:
             canonical='/shop/'+quote(category.name)
             if path!='/shop/'+category.name:redirect=canonical
-            page={'title':category.name+' in Nairobi | Sasa Fits Line','description':'Shop '+category.name.lower()+' at Sasa Fits Line. Thoughtfully chosen everyday pieces, with Nairobi delivery and M-Pesa payments.','heading':category.name}
+            page={'title':category.name+' in Nairobi | Sasa Fits Line','description':'Shop '+category.name.lower()+' at Sasa Fits Line. Thoughtfully chosen everyday pieces, with same-day Nairobi delivery and M-Pesa payments.','heading':category.name}
         else:status=404
     private=bool(PRIVATE.match(path))
     if not page and not private:status=404
