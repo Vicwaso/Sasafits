@@ -33,3 +33,5 @@ Mobile bottom navigation now uses fixed cream (#FAF3EC) and wine (#5E2A3A) in bo
 Removed the customer-facing preview banner and illustration placeholder captions at the owner’s request. Test-payment controls and production checkout protections remain in place.
 
 Delivery policy updated: all deliveries within Nairobi are same day. The new migration updates existing location timing without changing fees. The API and staff screens keep the timing consistent, and the public delivery page and metadata state the same policy.
+
+Configured the owner-supplied WhatsApp destination. Browser checks confirmed the floating, contact and product-order buttons target the correct chat, preserve their contextual messages, and do not display the number as page text. Tests captured links locally; no WhatsApp messages were sent.
