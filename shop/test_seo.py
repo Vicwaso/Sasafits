@@ -69,3 +69,9 @@ class SeoTests(TestCase):
         self.assertNotIn(b'</script><script>alert(1)',response.content)
         schema=next(x for x in self.schema(response) if x['@type']=='Product')
         self.assertEqual(schema['description'],self.product.description)
+
+    def test_category_names_with_spaces_do_not_redirect_forever(self):
+        Category.objects.create(name='Soft Layers')
+        response=self.client.get('/shop/Soft%20Layers')
+        self.assertEqual(response.status_code,200)
+        self.assertContains(response,'/shop/Soft%20Layers')

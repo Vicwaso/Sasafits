@@ -6,6 +6,7 @@ from urllib.parse import quote,urljoin
 from django.conf import settings
 from django.http import HttpResponse
 from django.utils.html import escape
+from django.utils.encoding import iri_to_uri
 from django.utils.text import slugify
 from django.utils.timezone import localdate
 from .models import Product,Category
@@ -23,7 +24,7 @@ def product_path(product):
 def base_url(request):
     return (settings.SITE_URL or request.build_absolute_uri('/')).rstrip('/')
 
-def absolute(path,base):return urljoin(base+'/',path)
+def absolute(path,base):return iri_to_uri(urljoin(base+'/',path))
 
 def resolve_page(path):
     page=pages().get(path)
@@ -40,7 +41,7 @@ def resolve_page(path):
         category=Category.objects.filter(name__iexact=name).first()
         if category:
             canonical='/shop/'+quote(category.name)
-            if path!=canonical:redirect=canonical
+            if path!='/shop/'+category.name:redirect=canonical
             page={'title':category.name+' in Nairobi | Sasa Fits Line','description':'Shop '+category.name.lower()+' at Sasa Fits Line. Thoughtfully chosen everyday pieces, with Nairobi delivery and M-Pesa payments.','heading':category.name}
         else:status=404
     private=bool(PRIVATE.match(path))

@@ -37,7 +37,7 @@ def owned_order(request,number):
 @permission_classes([AllowAny])
 def catalog(request):
     products=Product.objects.filter(status='active',variants__stock__gt=0).distinct().prefetch_related('variants').select_related('category').order_by('-created_at')
-    return Response({'products':ProductSerializer(products,many=True).data,'locations':LocationSerializer(DeliveryLocation.objects.filter(active=True),many=True).data,'whatsapp':settings.SHOP_WHATSAPP,'email':settings.SHOP_EMAIL,'payment_mode':settings.PAYMENT_MODE,'csrf':get_token(request),'demo':False,'checkout_enabled':settings.CHECKOUT_ENABLED,'site_url':settings.SITE_URL,'site_indexable':settings.SITE_INDEXABLE,'instagram':settings.SHOP_INSTAGRAM,'tiktok':settings.SHOP_TIKTOK})
+    return Response({'products':ProductSerializer(products,many=True).data,'locations':LocationSerializer(DeliveryLocation.objects.filter(active=True),many=True).data,'whatsapp':settings.SHOP_WHATSAPP,'email':settings.SHOP_EMAIL,'payment_mode':settings.PAYMENT_MODE,'csrf':get_token(request),'demo':False,'checkout_enabled':settings.CHECKOUT_ENABLED,'categories':list(Category.objects.order_by('name').values_list('name',flat=True)),'site_url':settings.SITE_URL,'site_indexable':settings.SITE_INDEXABLE,'instagram':settings.SHOP_INSTAGRAM,'tiktok':settings.SHOP_TIKTOK})
 
 @api_view(['POST'])
 @permission_classes([AllowAny])

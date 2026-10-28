@@ -5,7 +5,7 @@ Verified locally on 28 October 2026, Africa/Nairobi.
 Passed:
 
 - Django system check: no issues.
-- 38 backend tests, including guest checkout without account creation, server-rendered SEO, canonical redirects, product schema, sitemap filtering, private-page noindex, stock/payment rules, staff permissions, order privacy, closed checkout, empty catalogue, health failures, same-origin frontend delivery and SMS provider response handling.
+- 39 backend tests, including guest checkout without account creation, server-rendered SEO, canonical redirects, product schema, sitemap filtering, private-page noindex, stock/payment rules, staff permissions, order privacy, closed checkout, empty catalogue, health failures, same-origin frontend delivery and SMS provider response handling.
 - Production frontend build: succeeds; no sample catalogue chunk is included.
 - Python compilation for config, shop and deployment scripts.
 - Compose YAML parsing and structural checks for all seven services, private PostgreSQL/Redis, persistent database volume and migration dependency order.
