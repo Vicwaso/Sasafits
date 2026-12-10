@@ -66,12 +66,260 @@ function Product({id,...props}){const p=props.data.products.find(x=>x.id===id);c
  return <><div className="section product-page"><div className="breadcrumbs"><a href="/shop">The shop</a> / {p.category} / {p.name}</div><div className="product-detail"><div className="gallery"><img className="main-product" src={p.images[img]} alt={p.name+' — '+col}/>{p.images.length>1&&<div className="thumbs">{p.images.map((x,i)=><button onClick={()=>setImg(i)} key={x}><img src={x} alt={'View '+(i+1)}/></button>)}</div>}<p className="image-caption">{p.code} / THE EVERYDAY ROTATION</p></div><div className="product-info"><div className="eyebrow">{p.category.toUpperCase()} / {p.code}</div><h1>{p.name}</h1><p className="detail-price">{money(p.sale_price||p.price)} {p.sale_price&&<del>{money(p.price)}</del>}</p><p className="description">{p.description}</p><div className="choice-label">COLOUR: <strong>{col}</strong></div><div className="colour-options">{colours.map(c=><button className={c===col?'selected':''} onClick={()=>{setCol(c);setSize('')}} key={c}><i style={{background:colour(c)}}/>{c}</button>)}</div><div className="choice-label">CHOOSE YOUR SIZE <button className="text-link" onClick={()=>setGuide(!guide)}>Size guide <ArrowUpRight size={14}/></button></div><div className="size-options">{sizes.map(s=>{const v=p.variants.find(x=>x.colour===col&&x.size===s);return <button disabled={!v?.available} className={size===s?'selected':''} onClick={()=>setSize(s)} key={s}>{s}{!v?.available&&<span>Imeisha</span>}</button>})}</div>{variant&&<p className="stock-note"><span className="tiny-dot"/>{variant.available<=3?`Only ${variant.available} left in this fit`:'In stock. Ready for your rotation.'}</p>}<div className="mobile-buy-actions"><div className="add-bar"><button className="add-main" onClick={()=>props.add(p,variant)}>Add to bag <ShoppingBag size={20}/></button><button className="secondary" aria-label="Save this fit" onClick={()=>props.toggleWish(p.id)}><Heart fill={props.wish.includes(p.id)?'currentColor':'none'}/></button></div><button className="whatsapp-order" onClick={()=>props.whatsapp(`Hi, I’d like ${p.code} ${p.name}, ${col}, size ${size||'(help me choose)'}.`)}>Order on WhatsApp <ArrowUpRight size={17}/></button></div><div className="product-perks"><p><Truck size={18}/> Same-day delivery within Nairobi. Fee shown at checkout.</p><p><ShieldCheck size={18}/> M-Pesa or pay on delivery with delivery fee upfront.</p><a href="/page/returns"><RefreshCw size={18}/> Exchange information <ArrowUpRight size={13}/></a></div><details><summary>Care & fit <Plus size={16}/></summary><p>Check the garment label for care instructions. Measurements shown in the guide are provisional until the shop measures its actual stock.</p></details><details><summary>Need a size that’s sold out? <Plus size={16}/></summary><p>Choose a colour and enter your phone. We’ll notify you when the first sold-out size returns.</p><form onSubmit={async e=>{e.preventDefault();try{if(isDemo())throw Error('Stock alerts need the connected shop server.');const v=p.variants.find(v=>v.colour===col&&v.available===0);if(!v)throw Error('This colour has no sold-out sizes.');await api('stock-alerts/',{method:'POST',body:{variant_id:v.id,phone:alertPhone}});props.ping('You’re on the restock list.')}catch(e){props.ping(e.message)}}}><input aria-label="Phone for restock alert" inputMode="tel" required placeholder="0712 345 678" value={alertPhone} onChange={e=>setAlertPhone(e.target.value)}/><button>Notify me</button></form></details></div></div>{guide&&<div className="modal-backdrop" onClick={()=>setGuide(false)}><div className="modal" onClick={e=>e.stopPropagation()}><button className="modal-close" aria-label="Close guide" onClick={()=>setGuide(false)}><X/></button><h2>Find your fit.</h2><SizeGuide/></div></div>}<div className="section-heading related-heading"><h2>A little more to love.</h2><a href="/shop">Shop all <ArrowUpRight size={17}/></a></div><div className="product-grid">{props.data.products.filter(x=>x.id!==p.id).slice(0,4).map(x=><ProductCard p={x} key={x.id} {...props}/>)}</div></div></>;
 }
 function Cart(props){const {cart,setCart}=props,total=cart.reduce((s,x)=>s+x.price*x.quantity,0);return <section className="section"><div className="eyebrow">Your lovely little finds</div><h1>Your bag<span className="orange">.</span> <small>({cart.reduce((s,x)=>s+x.quantity,0)})</small></h1>{!cart.length?<div className="empty"><ShoppingBag size={40}/><h2>Cart’s empty. Sasa, let’s fix that.</h2><a className="button" href="/shop">Find your fit <ArrowUpRight/></a></div>:<div className="cart-layout"><div>{cart.map(x=><div className="cart-item" key={x.variant_id}><img src={x.image} alt={x.name}/><div><span className="eyebrow">{x.code}</span><h3>{x.name}</h3><p>{x.colour} / {x.size}</p><div className="quantity"><button aria-label={'Decrease '+x.name} onClick={()=>setCart(c=>c.map(a=>a.variant_id===x.variant_id?{...a,quantity:Math.max(1,a.quantity-1)}:a))}><Minus size={14}/></button><span>{x.quantity}</span><button aria-label={'Increase '+x.name} onClick={()=>setCart(c=>c.map(a=>a.variant_id===x.variant_id?{...a,quantity:Math.min(a.available,a.quantity+1)}:a))}><Plus size={14}/></button></div></div><div className="cart-item-right"><strong>{money(x.price*x.quantity)}</strong><button className="text-link" onClick={()=>setCart(c=>c.filter(a=>a.variant_id!==x.variant_id))}>Remove</button></div></div>)}<a className="underline-link" href="/shop"><ArrowLeft size={17}/> Keep looking</a></div><aside className="summary"><div className="eyebrow">The details</div><h2>Looking lovely.</h2><div><span>Items subtotal</span><strong>{money(total)}</strong></div><div><span>Delivery</span><span>Calculated at checkout</span></div><p className="summary-note">Same-day delivery within Nairobi. Choose your area at checkout to see the fee.</p><a href="/checkout" className="button">Let’s check out <ArrowRight size={18}/></a><p className="secure"><ShieldCheck size={15}/> M-Pesa accepted · Guest checkout</p></aside></div>}</section>}
-function Checkout(props){const {cart,data}=props,[form,setForm]=useState({...saved('details',{}),payment_method:'mpesa'}),[busy,setBusy]=useState(false),[error,setError]=useState(''),[other,setOther]=useState(false),[different,setDifferent]=useState(false),[otp,setOtp]=useState(''),[sent,setSent]=useState(false),[verified,setVerified]=useState(false);let subtotal=cart.reduce((s,x)=>s+x.price*x.quantity,0);const loc=data.locations.find(x=>x.id===Number(form.location_id)),fee=loc?.fee??0;
- const change=e=>{setForm({...form,[e.target.name]:e.target.value});if(e.target.name==='phone')setVerified(false)};
- const field=(name,label,attrs={})=><label>{label}<input required name={name} value={form[name]||''} onChange={change} {...attrs}/></label>;
- async function submit(e){e.preventDefault();setError('');if(!loc)return setError('Choose a delivery area.');if(!cart.length)return setError('Your bag is empty.');setBusy(true);try{save('details',{name:form.name,phone:form.phone,location_id:form.location_id,landmark:form.landmark});let result;if(isDemo()){const number='DEMO-'+Date.now().toString(36).toUpperCase();result={order:{...form,number,items:cart.map(x=>({...x,quantity:x.quantity})),subtotal,discount:0,delivery_fee:fee,total:subtotal+fee,due_now:form.payment_method==='cod'?fee:subtotal+fee,amount_paid:0,status:form.payment_method==='cod'?'awaiting_delivery_fee':'pending_payment',created_at:new Date().toISOString(),expires_at:new Date(Date.now()+900000).toISOString(),location:loc.name,demo:true},token:'local-preview'};}else{result=await api('checkout/',{method:'POST',body:{...form,location_id:loc.id,items:cart.map(x=>({variant_id:x.variant_id,quantity:x.quantity})),recipient_name:different?form.recipient_name:'',recipient_phone:different?form.recipient_phone:''}})}const orders=saved('orders',{});orders[result.order.number]=result;save('orders',orders);go('/order/'+result.order.number)}catch(e){setError(e.message)}finally{setBusy(false)}}
- if(data.checkout_enabled===false&&!isDemo())return <section className="section empty"><h1>Something lovely is coming.</h1><p>The shop is being set up. Checkout will open when products, delivery and payments are ready.</p><a className="button" href="/shop">Browse the shop</a></section>;
- return <section className="section checkout-page"><a className="breadcrumbs" href="/cart"><ArrowLeft size={14}/> Back to your bag</a><div className="eyebrow">Almost yours</div><h1>Make it yours<span className="orange">.</span></h1>{!cart.length?<div className="empty"><h2>Your bag needs a fit first.</h2><a className="button" href="/shop">Shop the rotation</a></div>:<form onSubmit={submit} className="checkout-layout"><div><section className="form-section"><h3><span>01</span> Your details</h3><p className="muted">Guest checkout — no account needed. Just your delivery details.</p><div className="form-grid">{field('name','Full name',{autoComplete:'name',placeholder:'Your first and last name'})}{field('phone','Phone number',{autoComplete:'tel',inputMode:'tel',pattern:'(?:\\+?254|0)[17][0-9 ]{8,12}',placeholder:'0712 345 678'})}<label>Delivery location<select name="location_id" required value={form.location_id||''} onChange={change}><option value="">Choose your Nairobi area</option>{data.locations.map(l=><option value={l.id} key={l.id}>{l.name} — {money(l.fee)}</option>)}</select></label>{field('landmark','Street, building or landmark',{autoComplete:'street-address',placeholder:'Building name, floor, nearest landmark'})}</div><p className="location-note"><MapPin size={15}/> Same-day delivery within Nairobi only.</p><button type="button" className="text-link" onClick={()=>props.whatsapp('Hi, my delivery area isn’t listed. Can you help?')}>My area isn’t listed <ArrowUpRight size={14}/></button></section><section className="form-section"><p className="guest-note"><CheckCircle2 size={17}/> No sign-up or password required. Your delivery details are saved in this browser for next time.</p><label className="checkbox"><input type="checkbox" checked={different} onChange={e=>setDifferent(e.target.checked)}/> Deliver to someone else?</label>{different&&<div className="form-grid">{field('recipient_name','Recipient name')}{field('recipient_phone','Recipient phone',{inputMode:'tel'})}<p className="muted">Use their delivery area and landmark above.</p></div>}<details><summary>Add email or a note for the rider (optional) <Plus size={15}/></summary><label>Email<input type="email" name="email" value={form.email||''} onChange={change} autoComplete="email"/></label><label>Order note<textarea name="notes" value={form.notes||''} onChange={change} placeholder="Call before arriving, for example"/></label></details></section>{!isDemo()&&<section className="form-section"><h3>VERIFY YOUR PHONE</h3><p className="muted">Required for live orders to help prevent delivery abuse.</p>{!sent?<button type="button" className="secondary" onClick={async()=>{try{const r=await api('auth/request-code/',{method:'POST',body:{phone:form.phone}});setSent(true);props.ping(r.test_code?`Test code: ${r.test_code}`:r.message)}catch(e){setError(e.message)}}}>Send verification code</button>:<div className="inline-form"><input aria-label="SMS code" inputMode="numeric" value={otp} onChange={e=>setOtp(e.target.value)} placeholder="6 digit code"/><button type="button" onClick={async()=>{try{await api('auth/verify-code/',{method:'POST',body:{phone:form.phone,code:otp}});setVerified(true);props.ping('Phone verified.')}catch(e){setError(e.message)}}}>{verified?'Verified ✓':'Verify'}</button></div>}</section>}<section className="form-section"><h3><span>02</span> Your payment</h3><label className={'payment-option '+(form.payment_method==='mpesa'?'selected':'')}><input type="radio" name="payment_method" value="mpesa" checked={form.payment_method==='mpesa'} onChange={change}/><span><strong>Pay now with M-Pesa</strong><small>Items + delivery. One payment. Sorted.</small></span><span className="mpesa">M-PESA</span></label><label className={'payment-option '+(form.payment_method==='cod'?'selected':'')}><input type="radio" name="payment_method" value="cod" checked={form.payment_method==='cod'} onChange={change}/><span><strong>Pay on delivery</strong><small>Pay {loc?money(fee):'the delivery fee'} now. Pay for your items at the door.</small></span><Truck size={24}/></label><button type="button" className="text-link" onClick={()=>setOther(!other)}>Use a different M-Pesa number <ChevronDown size={13}/></button>{other&&field('mpesa_phone','M-Pesa phone number',{inputMode:'tel',placeholder:'0712 345 678'})}<p className="muted">We’ll send a payment prompt to your phone. Never enter your M-Pesa PIN on this website.</p></section></div><aside className="summary"><div className="eyebrow">Your favourites</div><h2>Order summary</h2><details open><summary>{cart.length} selected fits <ChevronDown size={15}/></summary>{cart.map(x=><div className="mini-item" key={x.variant_id}><img src={x.image} alt=""/><span>{x.name}<small>{x.colour} / {x.size} × {x.quantity}</small></span><strong>{money(x.price*x.quantity)}</strong></div>)}</details><div><span>Subtotal</span><strong>{money(subtotal)}</strong></div><div><span>Delivery {loc&&`/ ${loc.name}`}</span><strong>{loc?money(fee):'Select area'}</strong></div><div className="summary-total"><span>Total</span><strong>{money(subtotal+fee)}</strong></div>{form.payment_method==='cod'&&<div className="due-now"><span>Pay now (delivery)</span><strong>{money(fee)}</strong><small>At the door: {money(subtotal)}</small></div>}{error&&<p role="alert" className="error"><AlertCircle size={17}/>{error}</p>}<p className="delivery-rule"><strong>Delivery fee is non-refundable.</strong> It covers the delivery trip, including refused delivery, an unreachable recipient or cancellation after dispatch.</p><p className="muted">By ordering, you agree to the <a href="/page/terms">terms</a> and <a href="/page/returns">exchange information</a>.</p><button disabled={busy||(!isDemo()&&!verified)} className="place-order" type="submit">{busy?'Reserving your fit…':isDemo()?'Place test order':'Place order'} <ArrowRight size={18}/></button><p className="secure"><ShieldCheck size={15}/>{isDemo()?'Preview only. No real payment.':'Secure M-Pesa payment'}</p></aside></form>}</section>
+function DeliveryAddress({locations, area, landmark, prefix = '', change}) {
+  const [query, setQuery] = useState('');
+  const locationName = prefix + 'location_id';
+  const landmarkName = prefix + 'landmark';
+  const matching = locations.filter(location =>
+    location.id === Number(area) ||
+    location.name.toLowerCase().includes(query.trim().toLowerCase())
+  );
+  return <>
+    <label>
+      {prefix ? 'Search recipient delivery areas' : 'Search delivery areas'}
+      <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Enter a Nairobi area"/>
+    </label>
+    <label>
+      {prefix ? 'Recipient delivery location' : 'Delivery location'}
+      <select required name={locationName} value={area || ''} onChange={change}>
+        <option value="">Choose your Nairobi area</option>
+        {matching.map(location => <option key={location.id} value={location.id}>{location.name} · {money(location.fee)}</option>)}
+      </select>
+    </label>
+    {matching.length === 0 && <p className="muted" role="status">No delivery areas match your search.</p>}
+    <label>
+      {prefix ? 'Recipient street, building or landmark' : 'Street, building or landmark'}
+      <input required name={landmarkName} value={landmark || ''} onChange={change}
+        maxLength={300} autoComplete={prefix ? 'shipping street-address' : 'billing street-address'}
+        placeholder="Building name, floor or nearest landmark"/>
+    </label>
+  </>;
+}
+
+function CheckoutPhoneVerification({phone, verified, onVerify, ping}) {
+  const [code, setCode] = useState('');
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  async function requestCode() {
+    setError('');
+    setBusy(true);
+    try {
+      const result = await api('auth/request-code/', {method: 'POST', body: {phone}});
+      setCode('');
+      setSent(true);
+      ping(result.test_code ? 'Test code: ' + result.test_code : result.message);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function verifyCode() {
+    setError('');
+    setBusy(true);
+    try {
+      await api('auth/verify-code/', {method: 'POST', body: {phone, code}});
+      onVerify(phone);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <section className="form-section">
+    <h3>Verify your phone</h3>
+    {verified ? <p role="status">Phone verified.</p> : <>
+      <p className="muted">Enter the SMS code sent to your contact number.</p>
+      {sent && <div className="inline-form">
+        <input aria-label="SMS code" inputMode="numeric" autoComplete="one-time-code"
+          maxLength={6} value={code} onChange={e => setCode(e.target.value)} placeholder="6-digit code"/>
+        <button type="button" disabled={busy || !/^\d{6}$/.test(code)} onClick={verifyCode}>Verify</button>
+      </div>}
+      <button type="button" className="secondary" disabled={busy || !phone} onClick={requestCode}>
+        {sent ? 'Resend code' : 'Send verification code'}
+      </button>
+    </>}
+    {error && <p className="error" role="alert">{error}</p>}
+  </section>;
+}
+
+function Checkout({cart, data, ping, whatsapp}) {
+  const [form, setForm] = useState(() => ({...saved('details', {}), payment_method: 'mpesa'}));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [other, setOther] = useState(false);
+  const [different, setDifferent] = useState(false);
+  const [verifiedPhone, setVerifiedPhone] = useState('');
+  const demo = isDemo();
+  const verified = Boolean(form.phone && verifiedPhone === form.phone);
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  const billingArea = data.locations.find(location => location.id === Number(form.location_id));
+  const deliveryArea = different
+    ? data.locations.find(location => location.id === Number(form.shipping_location_id))
+    : billingArea;
+  const fee = deliveryArea?.fee ?? 0;
+
+  function change(e) {
+    const {name, value} = e.target;
+    setForm(previous => ({...previous, [name]: value}));
+    if (name === 'phone') setVerifiedPhone('');
+  }
+
+  const field = (name, label, attrs = {}) => <label>
+    {label}<input required name={name} value={form[name] || ''} onChange={change} {...attrs}/>
+  </label>;
+
+  async function submit(e) {
+    e.preventDefault();
+    if (busy || (!demo && !verified)) return;
+    if (!billingArea || !deliveryArea) {
+      setError('Choose an available Nairobi area for each address.');
+      return;
+    }
+    setError('');
+    setBusy(true);
+
+    const details = {
+      name: form.name,
+      phone: form.phone,
+      location_id: deliveryArea.id,
+      landmark: different ? form.shipping_landmark : form.landmark,
+      recipient_name: different ? form.recipient_name : '',
+      recipient_phone: different ? form.recipient_phone : '',
+      mpesa_phone: other ? form.mpesa_phone : '',
+      payment_method: form.payment_method,
+      email: form.email,
+      notes: form.notes,
+    };
+
+    try {
+      save('details', {
+        name: form.name, phone: form.phone, location_id: billingArea.id, landmark: form.landmark,
+      });
+      let result;
+      if (demo) {
+        const now = Date.now();
+        const cod = form.payment_method === 'cod';
+        result = {
+          order: {
+            ...details, number: 'DEMO-' + now.toString(36).toUpperCase(), items: cart,
+            subtotal, discount: 0, delivery_fee: fee, total: subtotal + fee,
+            due_now: cod ? fee : subtotal + fee, amount_paid: 0,
+            status: cod ? 'awaiting_delivery_fee' : 'pending_payment',
+            created_at: new Date(now).toISOString(),
+            expires_at: new Date(now + 900000).toISOString(),
+            location: deliveryArea.name, demo: true,
+          },
+          token: 'local-preview',
+        };
+      } else {
+        const items = cart.map(({variant_id, quantity}) => ({variant_id, quantity}));
+        result = await api('checkout/', {method: 'POST', body: {...details, items}});
+      }
+      const orders = saved('orders', {});
+      orders[result.order.number] = result;
+      save('orders', orders);
+      go('/order/' + result.order.number);
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!demo && data.checkout_enabled === false) return <section className="section empty">
+    <h1>Something lovely is coming.</h1>
+    <p>Checkout will open when products, delivery and payments are ready.</p>
+    <a className="button" href="/shop">Browse the shop</a>
+  </section>;
+
+  return <section className="section checkout-page">
+    <a className="breadcrumbs" href="/cart"><ArrowLeft size={14}/> Back to your bag</a>
+    <h1>Checkout<span className="orange">.</span></h1>
+    {!cart.length ? <div className="empty">
+      <h2>Your bag needs a fit first.</h2><a className="button" href="/shop">Shop the rotation</a>
+    </div> : <form onSubmit={submit} className="checkout-layout">
+      <div>
+        <section className="form-section">
+          <h3>Your details</h3>
+          <p className="muted">Guest checkout. Your details are saved in this browser for next time.</p>
+          <div className="form-grid">
+            {field('name', 'Full name', {autoComplete: 'name', maxLength: 150})}
+            {field('phone', 'Phone number', {autoComplete: 'tel', type: 'tel', placeholder: '0712 345 678'})}
+            <DeliveryAddress locations={data.locations} area={form.location_id} landmark={form.landmark} change={change}/>
+          </div>
+          <p className="location-note"><MapPin size={15}/> Same-day delivery within Nairobi only.</p>
+          <button type="button" className="text-link" onClick={() => whatsapp('Hi, my delivery area isn’t listed. Can you help?')}>My area isn’t listed</button>
+        </section>
+        <section className="form-section">
+          <label className="checkbox">
+            <input type="checkbox" checked={different} onChange={e => setDifferent(e.target.checked)}/>
+            Deliver to a different address
+          </label>
+          {different && <div className="form-grid">
+            {field('recipient_name', 'Recipient name', {autoComplete: 'shipping name', maxLength: 150})}
+            {field('recipient_phone', 'Recipient phone', {autoComplete: 'shipping tel', type: 'tel'})}
+            <DeliveryAddress locations={data.locations} area={form.shipping_location_id}
+              landmark={form.shipping_landmark} prefix="shipping_" change={change}/>
+          </div>}
+          <details>
+            <summary>Add email or a note for the rider (optional) <Plus size={15}/></summary>
+            <label>Email<input type="email" name="email" value={form.email || ''} onChange={change} autoComplete="email"/></label>
+            <label>Order note<textarea name="notes" maxLength={1000} value={form.notes || ''} onChange={change} placeholder="Call before arriving, for example"/></label>
+          </details>
+        </section>
+        {!demo && <CheckoutPhoneVerification key={form.phone || ''} phone={form.phone}
+          verified={verified} onVerify={setVerifiedPhone} ping={ping}/>}
+        <section className="form-section">
+          <h3>Your payment</h3>
+          <label className={'payment-option ' + (form.payment_method === 'mpesa' ? 'selected' : '')}>
+            <input type="radio" name="payment_method" value="mpesa" checked={form.payment_method === 'mpesa'} onChange={change}/>
+            <span><strong>Pay now with M-Pesa</strong><small>Pay for items and delivery together.</small></span>
+            <span className="mpesa">M-PESA</span>
+          </label>
+          <label className={'payment-option ' + (form.payment_method === 'cod' ? 'selected' : '')}>
+            <input type="radio" name="payment_method" value="cod" checked={form.payment_method === 'cod'} onChange={change}/>
+            <span><strong>Pay on delivery</strong><small>Pay {deliveryArea ? money(fee) : 'the delivery fee'} now. Pay for your items at the door.</small></span>
+            <Truck size={24}/>
+          </label>
+          <button type="button" className="text-link" aria-expanded={other} onClick={() => setOther(!other)}>
+            Use a different M-Pesa number <ChevronDown size={13}/>
+          </button>
+          {other && field('mpesa_phone', 'M-Pesa phone number', {type: 'tel', placeholder: '0712 345 678'})}
+          <p className="muted">Enter your PIN only on the M-Pesa prompt sent to your phone.</p>
+        </section>
+      </div>
+      <aside className="summary">
+        <h2>Order summary</h2>
+        <details open>
+          <summary>{cart.length} selected fits <ChevronDown size={15}/></summary>
+          {cart.map(item => <div className="mini-item" key={item.variant_id}>
+            <img src={item.image} alt=""/>
+            <span>{item.name}<small>{item.colour} / {item.size} × {item.quantity}</small></span>
+            <strong>{money(item.price * item.quantity)}</strong>
+          </div>)}
+        </details>
+        <div><span>Subtotal</span><strong>{money(subtotal)}</strong></div>
+        <div><span>Delivery {deliveryArea && '/ ' + deliveryArea.name}</span><strong>{deliveryArea ? money(fee) : 'Select area'}</strong></div>
+        <div className="summary-total"><span>Total</span><strong>{money(subtotal + fee)}</strong></div>
+        {form.payment_method === 'cod' && <div className="due-now">
+          <span>Pay now (delivery)</span><strong>{deliveryArea ? money(fee) : 'Select area'}</strong>
+          <small>At the door: {money(subtotal)}</small>
+        </div>}
+        {error && <p role="alert" className="error"><AlertCircle size={17}/>{error}</p>}
+        <p className="delivery-rule"><strong>Delivery fee is non-refundable.</strong> This includes refused delivery, an unreachable recipient or cancellation after dispatch.</p>
+        <p className="muted">By ordering, you agree to the <a href="/page/terms">terms</a> and <a href="/page/returns">exchange information</a>.</p>
+        <button disabled={busy || (!demo && !verified)} className="place-order" type="submit">
+          {busy ? 'Reserving your fit…' : demo ? 'Place test order' : 'Place order'} <ArrowRight size={18}/>
+        </button>
+        <p className="secure"><ShieldCheck size={15}/>{demo ? 'Preview only. No real payment.' : 'Secure M-Pesa payment'}</p>
+      </aside>
+    </form>}
+  </section>;
 }
 function Tracking({number,...props}){const [entry,setEntry]=useState(saved('orders',{})[number]),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[prompt,setPrompt]=useState(false);const order=entry?.order,headers={'X-Order-Token':entry?.token||''};
  async function refresh(){if(!entry||order.demo)return;try{const o=await api('orders/'+number+'/',{headers});setEntry({...entry,order:o});const all=saved('orders',{});all[number]={...entry,order:o};save('orders',all)}catch(e){setMessage(e.message)}}
