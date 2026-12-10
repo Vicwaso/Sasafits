@@ -1,0 +1,28 @@
+{
+  "name": "sasa-fits-line",
+  "main": "deploy/cloudflare.mjs",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "shop.sasafits.co.ke", "custom_domain": true }
+  ],
+  "version_metadata": { "binding": "WORKER_VERSION" },
+  "vars": {
+    "SHOP_HOST": "shop.sasafits.co.ke",
+    "PAYMENT_MODE": "sandbox",
+    "CHECKOUT_ENABLED": "0"
+  },
+  "triggers": { "crons": ["* * * * *"] },
+  "containers": [
+    {
+      "class_name": "Shop",
+      "scheduling_policy": "durable_object",
+      "images": { "base": { "dockerfile": "./Dockerfile" } }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "SHOP", "class_name": "Shop" }]
+  },
+  "exports": { "Shop": { "type": "durable-object", "storage": "sqlite" } }
+}

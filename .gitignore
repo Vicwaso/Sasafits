@@ -19,3 +19,6 @@ release/
 tests-output/
 
 out/
+.wrangler/
+.dev.vars
+.dev.vars.*

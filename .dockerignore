@@ -19,3 +19,6 @@ tests-output
 release
 
 out
+.wrangler
+.dev.vars
+.dev.vars.*

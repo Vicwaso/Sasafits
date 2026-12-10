@@ -4,6 +4,8 @@ Full source for a React storefront and staff workspace with a Django API and dat
 
 ## Upload to a host
 
+For Cloudflare hosting without a VPS, see [CLOUDFLARE.md](CLOUDFLARE.md). Workers Builds deploys the Django container directly from GitHub, with PlanetScale PostgreSQL for persistent data.
+
 Read [HOSTING.md](HOSTING.md). The host release uses Docker Compose with PostgreSQL, Redis, a background worker, automatic schema migrations, daily local database backups and Caddy HTTPS. The Dockerfile builds the frontend into the application image. You do not upload a SQLite file or run a separate Vite server in production.
 
 The existing chatgpt.site publication is an independent preview. It has no deployed Django/PostgreSQL service. The host package is designed to replace that preview with the database-backed deployment on your own domain.

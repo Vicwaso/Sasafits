@@ -39,9 +39,15 @@ CORS_ALLOWED_ORIGINS=os.getenv('CORS_ALLOWED_ORIGINS','http://127.0.0.1:5173,htt
 CORS_ALLOW_CREDENTIALS=True
 CSRF_TRUSTED_ORIGINS=CORS_ALLOWED_ORIGINS
 REDIS_URL=os.getenv('REDIS_URL','')
+CLOUDFLARE_CONTAINER=os.getenv('CLOUDFLARE_CONTAINER','0')=='1'
 if REDIS_URL:
     CACHES={'default':{'BACKEND':'django.core.cache.backends.redis.RedisCache','LOCATION':REDIS_URL,'KEY_PREFIX':'sfl'}}
+elif CLOUDFLARE_CONTAINER:
+    CACHES={'default':{'BACKEND':'django.core.cache.backends.db.DatabaseCache','LOCATION':'shop_cache','KEY_PREFIX':'sfl'}}
 REST_FRAMEWORK={'DEFAULT_AUTHENTICATION_CLASSES':['rest_framework.authentication.SessionAuthentication'],'DEFAULT_THROTTLE_CLASSES':['rest_framework.throttling.AnonRateThrottle','rest_framework.throttling.UserRateThrottle'],'DEFAULT_THROTTLE_RATES':{'anon':'100/hour','user':'1000/hour','login':'10/hour','checkout':'20/hour'}}
+if CLOUDFLARE_CONTAINER:
+    USE_X_FORWARDED_HOST=True
+    REST_FRAMEWORK['NUM_PROXIES']=1
 PAYMENT_MODE=os.getenv('PAYMENT_MODE','test')
 if not DEBUG and PAYMENT_MODE=='test':
     raise RuntimeError('Production requires PAYMENT_MODE=sandbox or live')

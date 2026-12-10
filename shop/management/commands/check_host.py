@@ -18,7 +18,7 @@ class Command(BaseCommand):
             if not condition:failures.append(label)
         check('Debug disabled',not settings.DEBUG)
         check('PostgreSQL configured',connection.vendor=='postgresql')
-        check('Shared Redis cache configured',bool(settings.REDIS_URL))
+        check('Shared cache configured',bool(settings.REDIS_URL or settings.CLOUDFLARE_CONTAINER))
         check('Storefront build exists',(settings.BASE_DIR/'dist'/'index.html').is_file())
         check('HTTPS redirect enabled',settings.SECURE_SSL_REDIRECT)
         check('No wildcard host','*' not in settings.ALLOWED_HOSTS)
