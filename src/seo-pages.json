@@ -1,52 +1,52 @@
 {
   "/": {
     "title": "Sasa Fits Line | Women's Clothing & Everyday Style in Nairobi",
-    "description": "Discover everyday clothing, feminine favourites and unisex pieces at Sasa Fits Line. A women-led Nairobi shop with M-Pesa and same-day delivery within Nairobi.",
-    "heading": "New in, just for you."
+    "description": "Shop clothing and accessories at Sasa Fits Line, a Nairobi shop with M-Pesa and same-day delivery within the city.",
+    "heading": "Clothing & accessories"
   },
   "/shop": {
     "title": "Shop Clothing & Accessories in Nairobi | Sasa Fits Line",
-    "description": "Find tops, bottoms, jackets, shoes, accessories and kids’ pieces. Explore everyday style at Sasa Fits Line, with same-day delivery within Nairobi.",
-    "heading": "Find your everyday"
+    "description": "Browse clothing and accessories by size, colour and price. Same-day delivery within Nairobi.",
+    "heading": "Shop all"
   },
   "/shop/New": {
     "title": "New Arrivals | Sasa Fits Line Nairobi",
-    "description": "Discover the latest arrivals at Sasa Fits Line. Thoughtfully chosen clothing and accessories, softly styled for your everyday in Nairobi.",
-    "heading": "New in, just for you"
+    "description": "See the latest clothing and accessories at Sasa Fits Line, with same-day delivery within Nairobi.",
+    "heading": "New arrivals"
   },
   "/page/about": {
     "title": "Our Story | Women-led Nairobi Fashion | Sasa Fits Line",
-    "description": "Meet Sasa Fits Line, a women-led Nairobi clothing shop with a feminine heart and room for unisex favourites. Everyday pieces, softly styled.",
-    "heading": "A little Sasa. A little you."
+    "description": "Sasa Fits Line is a women-led clothing and accessories shop based in Nairobi, Kenya.",
+    "heading": "About Sasa Fits Line"
   },
   "/page/delivery": {
     "title": "Same-Day Nairobi Delivery & M-Pesa | Sasa Fits Line",
     "description": "All Sasa Fits Line deliveries within Nairobi are same day. See area-based delivery fees, M-Pesa payments and delivery-fee-first pay on delivery.",
-    "heading": "Same-day delivery, a little closer to you."
+    "heading": "Delivery & payment"
   },
   "/page/returns": {
     "title": "Returns & Exchanges | Sasa Fits Line",
     "description": "Read Sasa Fits Line’s returns and exchange information, including how to contact the shop with an order number and the non-refundable delivery fee.",
-    "heading": "Let’s find your lovely fit."
+    "heading": "Returns & exchanges"
   },
   "/page/sizing": {
     "title": "Clothing Size Guide | Sasa Fits Line",
     "description": "Find help choosing your size at Sasa Fits Line. Check measurements and contact the shop for guidance on the actual garment before ordering.",
-    "heading": "Find your lovely fit."
+    "heading": "Size guide"
   },
   "/page/contact": {
     "title": "Contact Sasa Fits Line | Nairobi Clothing Shop",
     "description": "Contact Sasa Fits Line for sizing help, delivery questions or support with an order. A women-led clothing shop based in Nairobi, Kenya.",
-    "heading": "A little hello."
+    "heading": "Contact"
   },
   "/page/privacy": {
     "title": "Privacy Information | Sasa Fits Line",
     "description": "How Sasa Fits Line uses order, payment and delivery information, and how to contact the shop with privacy questions.",
-    "heading": "Your details, respected."
+    "heading": "Privacy"
   },
   "/page/terms": {
     "title": "Shop Terms & Delivery Fee Policy | Sasa Fits Line",
     "description": "Read Sasa Fits Line’s order terms, stock reservations, payment process and non-refundable delivery fee policy for Nairobi deliveries.",
-    "heading": "The little details."
+    "heading": "Shop terms"
   }
 }

@@ -41,3 +41,9 @@ Configured the owner-supplied WhatsApp destination. Browser checks confirmed the
 Delivery areas can be searched during checkout. A separate recipient address sets the delivery fee and the address shown to staff and riders. Turning off the alternate M-Pesa number restores the buyer's phone as the payment destination. Customers can resend the verification code after the existing cooldown.
 
 Verified the production build, all 41 Django tests and the migration check. A 360px Edge test against local Django covered guest checkout, recipient fees and address, SMS verification and the resend cooldown, resetting the M-Pesa number, test payment, tracking and the staff sign-in screen. The test used a separate sample database and the local test-payment mode.
+
+## Storefront copy and layout, 11 December 2026
+
+The storefront uses direct copy, a simpler homepage, and catalogue cards that omit sample artwork. Uploaded product photos still appear in the homepage feature, cards, and product gallery. Product markup and social previews also avoid the sample images.
+
+Production and preview builds succeeded. All 41 Django tests passed. Edge checks at 360px, 768px and 1440px covered overflow, product photos, product selection, the bag and a simulated order.

@@ -42,11 +42,11 @@ def resolve_page(path):
         if category:
             canonical='/shop/'+quote(category.name)
             if path!='/shop/'+category.name:redirect=canonical
-            page={'title':category.name+' in Nairobi | Sasa Fits Line','description':'Shop '+category.name.lower()+' at Sasa Fits Line. Thoughtfully chosen everyday pieces, with same-day Nairobi delivery and M-Pesa payments.','heading':category.name}
+            page={'title':category.name+' in Nairobi | Sasa Fits Line','description':'Shop '+category.name.lower()+' at Sasa Fits Line, with M-Pesa and same-day delivery within Nairobi.','heading':category.name}
         else:status=404
     private=bool(PRIVATE.match(path))
     if not page and not private:status=404
-    return page or {'title':'Your Sasa Fits Line' if private else 'Page not found | Sasa Fits Line','description':'Your private Sasa Fits Line shopping and order details.' if private else 'This page could not be found. Explore the Sasa Fits Line shop.','heading':'Your Sasa Fits Line' if private else 'A little wrong turn.'},product,status,redirect,private
+    return page or {'title':'Your Sasa Fits Line' if private else 'Page not found | Sasa Fits Line','description':'Your private Sasa Fits Line shopping and order details.' if private else 'This page could not be found. Explore the Sasa Fits Line shop.','heading':'Your Sasa Fits Line' if private else 'Page not found'},product,status,redirect,private
 
 def json_script(data):
     text=json.dumps(data,ensure_ascii=False)
@@ -58,7 +58,8 @@ def render_seo(request,path):
     base=base_url(request);canonical=absolute(product_path(product) if product else path,base)
     indexable=settings.SITE_INDEXABLE and status==200 and not private
     robots='index,follow,max-image-preview:large' if indexable else ('noindex,nofollow' if private or status==404 else 'noindex,follow')
-    image=absolute(product.images[0] if product and product.images else '/assets/social-v2.png',base)
+    photos = [url for url in product.images if isinstance(url, str) and url and not url.startswith('/assets/preview/')] if product else []
+    image=absolute(photos[0] if photos else '/assets/sasa-fits-line-logo-v2.png',base)
     head=['<title>'+str(escape(page['title']))+'</title>','<meta name="description" content="'+str(escape(page['description']))+'"/>','<meta name="robots" content="'+robots+'"/>']
     if not private:head.append('<link rel="canonical" href="'+str(escape(canonical))+'"/>')
     properties={'og:title':page['title'],'og:description':page['description'],'og:type':'product' if product else 'website','og:url':canonical,'og:image':image,'og:site_name':'Sasa Fits Line','og:locale':'en_KE'}
@@ -74,7 +75,7 @@ def render_seo(request,path):
         if path!='/':crumbs.append({'@type':'ListItem','position':2,'name':'Shop' if path.startswith(('/shop','/product/')) else page['heading'],'item':absolute('/shop' if product else path,base)})
         if product:
             schema={'@type':'Product','name':product.name,'description':product.description,'sku':product.code,'url':canonical,'brand':{'@type':'Brand','name':'Sasa Fits Line'},'offers':{'@type':'Offer','priceCurrency':'KES','price':str(product.sale_price or product.price),'availability':'https://schema.org/'+('InStock' if any(available(v)>0 for v in product.variants.all()) else 'OutOfStock'),'url':canonical}}
-            if product.images:schema['image']=[absolute(url,base) for url in product.images]
+            if photos:schema['image']=[absolute(url,base) for url in photos]
             graphs.append(schema)
             crumbs.append({'@type':'ListItem','position':3,'name':product.name,'item':canonical})
         graphs.append({'@type':'BreadcrumbList','itemListElement':crumbs})
@@ -83,7 +84,7 @@ def render_seo(request,path):
     body='<main><h1>'+str(escape(page['heading']))+'</h1><p>'+str(escape(page['description']))+'</p>'
     if product:
         body+='<p>'+str(escape(product.description))+'</p><p>KES '+str(product.sale_price or product.price)+'</p>'
-        if product.images:body+='<img width="600" height="750" src="'+str(escape(absolute(product.images[0],base)))+'" alt="'+str(escape(product.name))+'"/>'
+        if photos:body+='<img width="600" height="750" src="'+str(escape(absolute(photos[0],base)))+'" alt="'+str(escape(product.name))+'"/>'
     elif not private and status==200 and (path.startswith('/shop') or path=='/'):
         products=Product.objects.filter(status='active',variants__stock__gt=0).distinct().order_by('-created_at')
         if path.startswith('/shop/') and path!='/shop/New':products=products.filter(category__name__iexact=path.split('/')[2])
